@@ -1,0 +1,9 @@
+/* ATLAS MUSIC EXPERIENCE — HTML2 : Correctif bras de lecture vinyle */
+.tonearm {
+  transition: transform 0.45s cubic-bezier(0.25, 1, 0.45, 1);
+  z-index: 4;
+}
+
+.tonearm.is-tracking {
+  transition: none;
+}

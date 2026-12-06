@@ -1,0 +1,495 @@
+/* ATLAS MUSIC EXPERIENCE — Motion Graphique Facebook & Instagram
+   Palette : Crème (#f6eedb / #ede3cf), Orange (#df5d23 / #ee7439), Noir (#1c1b1f / #141316) */
+:root {
+  --bg: #18161a;
+  --cream: #f6eedb;
+  --cream-mid: #eadcc1;
+  --orange: #df5d23;
+  --orange-hi: #ee7439;
+  --ink: #1c1b1f;
+  --font-ui: 'Instrument Sans Variable', 'Noto Sans Arabic Variable', system-ui, sans-serif;
+  --font-hand: 'Caveat Variable', 'Noto Sans Arabic Variable', cursive;
+  --font-ar: 'Noto Sans Arabic Variable', 'Instrument Sans Variable', system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100svh;
+  background: radial-gradient(circle at 50% 15%, #2b262d 0%, #141316 70%);
+  color: var(--cream);
+  font-family: var(--font-ui);
+}
+
+.motion-stage {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 14px;
+}
+
+.motion-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  max-width: 720px;
+}
+
+.toolbar-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tool-btn,
+.tool-link {
+  appearance: none;
+  border: 1px solid rgba(246, 238, 219, 0.25);
+  background: rgba(246, 238, 219, 0.08);
+  color: var(--cream);
+  font: 600 12px/1 var(--font-ui);
+  padding: 8px 11px;
+  border-radius: 999px;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.tool-btn.is-active,
+.tool-btn:hover,
+.tool-link:hover {
+  background: var(--orange);
+  border-color: var(--orange-hi);
+  color: #fff;
+}
+
+/* Formats adaptatifs FB / IG + PC / Tablette / Smartphone */
+.motion-canvas {
+  position: relative;
+  width: min(400px, 100%);
+  aspect-ratio: 9 / 16;
+  max-height: calc(100svh - 90px);
+  border-radius: 28px;
+  overflow: hidden;
+  border: 3px solid #2b272c;
+  background:
+    radial-gradient(circle at 50% 24%, rgba(223, 93, 35, 0.22), transparent 58%),
+    linear-gradient(172deg, var(--cream) 0%, var(--cream-mid) 42%, #1d1a1f 42.3%, #141316 100%);
+  box-shadow: 0 28px 60px rgba(0, 0, 0, 0.55);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 18px 18px 20px;
+  color: var(--ink);
+}
+
+body[data-format='feed'] .motion-canvas {
+  width: min(440px, 100%);
+  aspect-ratio: 4 / 5;
+}
+
+body[data-format='auto'] .motion-canvas {
+  width: min(920px, 100%);
+  aspect-ratio: auto;
+  min-height: min(640px, calc(100svh - 90px));
+}
+
+.retro-grain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.08;
+  background-image: radial-gradient(#000 0.8px, transparent 0.8px);
+  background-size: 4px 4px;
+  z-index: 5;
+}
+
+.retro-vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  box-shadow: inset 0 0 60px rgba(20, 14, 8, 0.35);
+  z-index: 5;
+}
+
+/* Barres Stories */
+.story-bars {
+  position: relative;
+  z-index: 6;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+.story-bar {
+  height: 3.5px;
+  border-radius: 99px;
+  background: rgba(28, 27, 31, 0.22);
+  overflow: hidden;
+}
+
+.story-bar > i {
+  display: block;
+  width: 0%;
+  height: 100%;
+  background: var(--orange);
+}
+
+/* Marque & Hook */
+.motion-brand {
+  position: relative;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.brand-hook {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink);
+  background: rgba(255, 255, 255, 0.65);
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(28, 27, 31, 0.14);
+}
+
+.brand-artist {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  color: #fff;
+  background: var(--orange);
+  padding: 5px 10px;
+  border-radius: 999px;
+}
+
+/* Séquences */
+.seq {
+  position: relative;
+  z-index: 4;
+  flex: 1;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  text-align: center;
+  padding: 8px 4px;
+}
+
+.seq.is-active {
+  display: flex;
+}
+
+.seq-badge {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  color: var(--orange);
+  background: #1c1b1f;
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(238, 116, 57, 0.45);
+}
+
+/* Séquence 1 : Vinyle */
+.vinyl-showcase {
+  position: relative;
+  width: min(230px, 64%);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+}
+
+.vinyl-disc-wrap {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: #141316;
+  box-shadow: 0 18px 36px rgba(0, 0, 0, 0.55), 0 0 0 4px var(--cream);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.vinyl-grooves {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: repeating-radial-gradient(circle at 50% 50%, #161518 0px, #161518 2px, #26242a 2.5px, #111013 3.6px);
+}
+
+.vinyl-sheen {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(from 25deg, rgba(255, 255, 255, 0.15) 0 40deg, transparent 60deg 190deg, rgba(255, 255, 255, 0.12) 210deg 245deg, transparent 270deg 360deg);
+}
+
+.vinyl-center {
+  position: relative;
+  width: 44%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: linear-gradient(155deg, var(--orange-hi), var(--orange));
+  display: grid;
+  place-items: center;
+  box-shadow: 0 0 0 3px #141316;
+  overflow: hidden;
+}
+
+.vinyl-cover {
+  width: 78%;
+  height: 78%;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--cream);
+}
+
+.vinyl-spindle {
+  position: absolute;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #fff, #777);
+}
+
+.vinyl-arm {
+  position: absolute;
+  top: -8px;
+  right: -14px;
+  width: 20px;
+  height: 120px;
+  transform-origin: 10px 10px;
+  transform: rotate(24deg);
+  pointer-events: none;
+}
+
+.vinyl-arm__pivot {
+  display: block;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff, #6d7078);
+  border: 2px solid #1c1b1f;
+}
+
+.vinyl-arm__tube {
+  display: block;
+  width: 4px;
+  height: 88px;
+  margin: -2px auto 0;
+  background: linear-gradient(90deg, #888, #f2f3f5, #666);
+  border-radius: 3px;
+}
+
+.vinyl-arm__head {
+  display: block;
+  width: 12px;
+  height: 16px;
+  margin: -2px auto 0;
+  border-radius: 3px;
+  background: var(--orange);
+  border: 1px solid #1c1b1f;
+}
+
+.cover-strip {
+  display: flex;
+  gap: 6px;
+  justify-content: center;
+  align-items: center;
+}
+
+.cover-thumb {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  object-fit: cover;
+  border: 2px solid rgba(246, 238, 219, 0.35);
+  opacity: 0.55;
+  transition: transform 0.25s, opacity 0.25s, border-color 0.25s;
+}
+
+.cover-thumb.is-active {
+  opacity: 1;
+  transform: scale(1.14);
+  border-color: var(--orange-hi);
+}
+
+.track-callout {
+  color: var(--cream);
+  max-width: 92%;
+}
+
+.callout-label {
+  display: block;
+  font-size: 11px;
+  color: var(--cream-mid);
+  opacity: 0.85;
+  margin-bottom: 3px;
+}
+
+.callout-title {
+  margin: 0;
+  font-size: clamp(19px, 4.5vw, 24px);
+  line-height: 1.2;
+  color: #fff;
+}
+
+.callout-sub {
+  margin: 4px 0 0;
+  font-family: var(--font-hand);
+  font-size: 18px;
+  color: var(--orange-hi);
+}
+
+/* Séquence 2 : Wear Headphones */
+.hp-stage {
+  position: relative;
+  width: 146px;
+  height: 146px;
+  display: grid;
+  place-items: center;
+}
+
+.hp-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid rgba(238, 116, 57, 0.65);
+}
+
+.hp-svg {
+  width: 120px;
+  height: 120px;
+  z-index: 2;
+}
+
+.hp-band { stroke: var(--cream); }
+.hp-cup { fill: var(--orange); stroke: #141316; stroke-width: 3; }
+.hp-pad { fill: var(--cream); }
+
+.hp-copy {
+  color: var(--cream);
+  padding: 6px 10px;
+}
+
+.hp-copy[dir='rtl'] {
+  font-family: var(--font-ar);
+}
+
+.hp-lang-pill {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: #141316;
+  background: var(--cream);
+  padding: 3px 9px;
+  border-radius: 999px;
+  margin-bottom: 8px;
+}
+
+.hp-headline {
+  margin: 0;
+  font-size: clamp(22px, 5vw, 28px);
+  line-height: 1.2;
+  color: #fff;
+}
+
+.hp-sub {
+  margin: 6px 0 0;
+  font-size: 13px;
+  color: var(--cream-mid);
+}
+
+.hp-album-tri {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 11px;
+  color: rgba(246, 238, 219, 0.78);
+}
+
+/* Bouton CTA direct */
+.motion-footer {
+  position: relative;
+  z-index: 6;
+}
+
+.motion-cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  padding: 13px 16px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, var(--orange-hi), var(--orange));
+  color: #fff;
+  text-decoration: none;
+  font-weight: 800;
+  font-size: 13px;
+  box-shadow: 0 10px 24px rgba(223, 93, 35, 0.42);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.motion-cta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px rgba(223, 93, 35, 0.55);
+}
+
+.cta-arrow {
+  font-size: 17px;
+  line-height: 1;
+}
+
+@media (max-width: 520px) {
+  .motion-stage { padding: 8px; gap: 8px; }
+  .motion-canvas { border-radius: 22px; padding: 14px; }
+}
+
+/* Pill d'activation sonore */
+.sound-pill {
+  position: absolute;
+  top: 66px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 8;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 13px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(28, 27, 31, 0.88);
+  color: var(--cream);
+  font: 700 11px/1 var(--font-ui);
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+  transition: opacity 0.25s ease, transform 0.2s ease;
+}
+
+.sound-pill:hover {
+  background: var(--orange);
+  transform: translateX(-50%) scale(1.03);
+}
+
+.sound-pill.is-hidden {
+  opacity: 0;
+  pointer-events: none;
+}

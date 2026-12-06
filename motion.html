@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ATLAS MUSIC EXPERIENCE — Motion Facebook &amp; Instagram</title>
+  <!-- Polices et GSAP embarqués localement (aucun CDN externe) -->
+  <link rel="stylesheet" href="assets/fonts/instrument-sans.css">
+  <link rel="stylesheet" href="assets/fonts/caveat.css">
+  <link rel="stylesheet" href="assets/fonts/noto-sans-arabic.css">
+  <link rel="stylesheet" href="css/motion.css">
+</head>
+<body data-format="story">
+  <main class="motion-stage">
+    <!-- Barre de contrôle (hors cadre vidéo, pour prévisualiser / capturer FB & IG) -->
+    <header class="motion-toolbar" aria-label="Contrôles Motion">
+      <div class="toolbar-group" role="group" aria-label="Format">
+        <button class="tool-btn is-active" type="button" data-fmt="story">Story / Reel 9:16</button>
+        <button class="tool-btn" type="button" data-fmt="feed">Post 4:5</button>
+        <button class="tool-btn" type="button" data-fmt="auto">Écran</button>
+      </div>
+      <div class="toolbar-group" role="group" aria-label="Lecture">
+        <button class="tool-btn is-active" type="button" data-action="sound-start">🔊 Lancer avec le mix</button>
+        <button class="tool-btn" type="button" data-action="mute">🔊 Son ON</button>
+        <button class="tool-btn" type="button" data-action="replay">Rejouer</button>
+        <button class="tool-btn" type="button" data-action="pause">Pause</button>
+        <button class="tool-btn" type="button" data-action="seq1">Séq. 1 Vinyle</button>
+        <button class="tool-btn" type="button" data-action="seq2">Séq. 2 Casque</button>
+      </div>
+      <a class="tool-link" href="index.html">← Lecteur</a>
+    </header>
+
+    <!-- Cadre Motion Graphique -->
+    <section class="motion-canvas" data-motion-canvas aria-label="ATLAS MUSIC EXPERIENCE Motion">
+      <div class="retro-grain" aria-hidden="true"></div>
+      <div class="retro-vignette" aria-hidden="true"></div>
+
+      <!-- Barre de progression Stories en haut -->
+      <div class="story-bars" aria-hidden="true">
+        <span class="story-bar"><i data-bar="0"></i></span>
+        <span class="story-bar"><i data-bar="1"></i></span>
+      </div>
+
+      <!-- Bouton rapide d'activation du mix sonore (politique autoplay navigateur) -->
+      <button class="sound-pill" type="button" data-sound-pill>
+        <span>🔊</span>
+        <span>Activer le mix sonore · Enable Mix</span>
+      </button>
+
+      <!-- En-tête permanent Hook + Artiste -->
+      <div class="motion-brand">
+        <span class="brand-hook">ATLAS MUSIC EXPERIENCE</span>
+        <span class="brand-artist" data-brand-artist>ATLAS STUDIO</span>
+      </div>
+
+      <!-- SÉQUENCE 1 : Retro Vinyl Stories -->
+      <div class="seq seq--vinyl is-active" data-seq="1">
+        <div class="seq-badge">RETRO VINYL STORIES</div>
+
+        <div class="vinyl-showcase">
+          <div class="vinyl-disc-wrap" data-motion-disc>
+            <div class="vinyl-grooves"></div>
+            <div class="vinyl-sheen"></div>
+            <div class="vinyl-center">
+              <img class="vinyl-cover" data-motion-cover src="" alt="">
+              <span class="vinyl-spindle"></span>
+            </div>
+          </div>
+          <div class="vinyl-arm" data-motion-arm aria-hidden="true">
+            <span class="vinyl-arm__pivot"></span>
+            <span class="vinyl-arm__tube"></span>
+            <span class="vinyl-arm__head"></span>
+          </div>
+        </div>
+
+        <div class="cover-strip" data-cover-strip aria-hidden="true"></div>
+
+        <div class="track-callout" data-track-callout>
+          <span class="callout-label" data-album-line>Mille couleurs, une seule âme</span>
+          <h1 class="callout-title" data-motion-title>—</h1>
+          <p class="callout-sub" data-motion-sub>ATLAS STUDIO</p>
+        </div>
+      </div>
+
+      <!-- SÉQUENCE 2 : Wear Headphones (EN -> AR RTL -> FR) -->
+      <div class="seq seq--headphones" data-seq="2">
+        <div class="seq-badge">IMMERSION AUDIO</div>
+
+        <div class="hp-stage">
+          <span class="hp-ring hp-ring--1" aria-hidden="true"></span>
+          <span class="hp-ring hp-ring--2" aria-hidden="true"></span>
+          <svg class="hp-svg" viewBox="0 0 160 160" aria-hidden="true">
+            <path class="hp-band" d="M30 88 C30 46, 130 46, 130 88" fill="none" stroke-width="10" stroke-linecap="round"/>
+            <rect class="hp-cup" x="18" y="82" width="24" height="44" rx="11"/>
+            <rect class="hp-cup" x="118" y="82" width="24" height="44" rx="11"/>
+            <rect class="hp-pad" x="34" y="88" width="8" height="32" rx="4"/>
+            <rect class="hp-pad" x="118" y="88" width="8" height="32" rx="4"/>
+          </svg>
+        </div>
+
+        <div class="hp-copy" data-hp-copy dir="ltr">
+          <span class="hp-lang-pill" data-hp-lang>EN</span>
+          <h2 class="hp-headline" data-hp-headline>Wear Headphones</h2>
+          <p class="hp-sub" data-hp-sub>For the full ATLAS STUDIO experience</p>
+        </div>
+
+        <div class="hp-album-tri">
+          <span>Mille couleurs, une seule âme</span>
+          <span dir="rtl">ألف لون وروح واحدة</span>
+          <span>A Thousand Colors, One Soul</span>
+        </div>
+      </div>
+
+      <!-- Bouton d'accès direct permanent / mis en avant -->
+      <footer class="motion-footer">
+        <a
+          class="motion-cta"
+          href="https://dawn-cake-f615.gsm-agrandi.workers.dev/"
+          target="_blank"
+          rel="noopener noreferrer"
+          data-motion-cta
+        >
+          <span class="cta-main">Écouter maintenant · Listen Now · <span dir="rtl">استمع الآن</span></span>
+          <span class="cta-arrow" aria-hidden="true">↗</span>
+        </a>
+      </footer>
+    </section>
+  </main>
+
+  <script src="assets/vendor/gsap.min.js"></script>
+  <script src="tracks.config.js?v=25"></script>
+  <script src="js/motion.js"></script>
+</body>
+</html>
