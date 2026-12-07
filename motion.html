@@ -24,67 +24,56 @@
         <button class="tool-btn" type="button" data-action="mute">🔊 Son ON</button>
         <button class="tool-btn" type="button" data-action="replay">Rejouer</button>
         <button class="tool-btn" type="button" data-action="pause">Pause</button>
-        <button class="tool-btn" type="button" data-action="seq1">Séq. 1 Vinyle</button>
+        <button class="tool-btn" type="button" data-action="seq1">Séq. 1 Cassette</button>
         <button class="tool-btn" type="button" data-action="seq2">Séq. 2 Casque</button>
       </div>
       <a class="tool-link" href="index.html">← Lecteur</a>
     </header>
 
-    <!-- Cadre Motion Graphique -->
+    <!-- Cadre Motion Graphique Final (Prototype A : Kinetic Cassette & Polaroid Flip) -->
     <section class="motion-canvas" data-motion-canvas aria-label="ATLAS MUSIC EXPERIENCE Motion">
       <div class="retro-grain" aria-hidden="true"></div>
-      <div class="retro-vignette" aria-hidden="true"></div>
 
-      <!-- Barre de progression Stories en haut -->
       <div class="story-bars" aria-hidden="true">
         <span class="story-bar"><i data-bar="0"></i></span>
         <span class="story-bar"><i data-bar="1"></i></span>
       </div>
 
-      <!-- Bouton rapide d'activation du mix sonore (politique autoplay navigateur) -->
       <button class="sound-pill" type="button" data-sound-pill>
         <span>🔊</span>
         <span>Activer le mix sonore · Enable Mix</span>
       </button>
 
-      <!-- En-tête permanent Hook + Artiste -->
       <div class="motion-brand">
         <span class="brand-hook">ATLAS MUSIC EXPERIENCE</span>
-        <span class="brand-artist" data-brand-artist>ATLAS STUDIO</span>
+        <span class="brand-artist">ATLAS STUDIO</span>
       </div>
 
-      <!-- SÉQUENCE 1 : Retro Vinyl Stories -->
-      <div class="seq seq--vinyl is-active" data-seq="1">
-        <div class="seq-badge">RETRO VINYL STORIES</div>
+      <!-- SÉQUENCE 1 : Kinetic Cassette & Polaroid Flip -->
+      <div class="seq seq--a is-active" data-seq="1">
+        <div class="seq-badge">RETRO CASSETTE STORIES</div>
 
-        <div class="vinyl-showcase">
-          <div class="vinyl-disc-wrap" data-motion-disc>
-            <div class="vinyl-grooves"></div>
-            <div class="vinyl-sheen"></div>
-            <div class="vinyl-center">
-              <img class="vinyl-cover" data-motion-cover src="" alt="">
-              <span class="vinyl-spindle"></span>
-            </div>
+        <div class="cassette-mini" data-cassette>
+          <div class="cassette-label">
+            <span>SIDE A · D90</span>
+            <span>ATLAS STUDIO</span>
           </div>
-          <div class="vinyl-arm" data-motion-arm aria-hidden="true">
-            <span class="vinyl-arm__pivot"></span>
-            <span class="vinyl-arm__tube"></span>
-            <span class="vinyl-arm__head"></span>
+          <div class="cassette-window">
+            <span class="hub" data-hub></span>
+            <span class="hub" data-hub></span>
           </div>
         </div>
 
-        <div class="cover-strip" data-cover-strip aria-hidden="true"></div>
-
-        <div class="track-callout" data-track-callout>
-          <span class="callout-label" data-album-line>Mille couleurs, une seule âme</span>
-          <h1 class="callout-title" data-motion-title>—</h1>
-          <p class="callout-sub" data-motion-sub>ATLAS STUDIO</p>
+        <div class="polaroid" data-polaroid>
+          <img data-pol-img src="" alt="">
+          <p class="polaroid-title" data-pol-title>—</p>
+          <p class="polaroid-sub" data-pol-sub>Mille couleurs, une seule âme</p>
         </div>
       </div>
 
       <!-- SÉQUENCE 2 : Wear Headphones (EN -> AR RTL -> FR) -->
       <div class="seq seq--headphones" data-seq="2">
-        <div class="seq-badge">IMMERSION AUDIO</div>
+        <div class="seq-badge">WEAR HEADPHONES</div>
 
         <div class="hp-stage">
           <span class="hp-ring hp-ring--1" aria-hidden="true"></span>
@@ -111,7 +100,7 @@
         </div>
       </div>
 
-      <!-- Bouton d'accès direct permanent / mis en avant -->
+      <!-- Bouton d'accès direct -->
       <footer class="motion-footer">
         <a
           class="motion-cta"
@@ -120,7 +109,7 @@
           rel="noopener noreferrer"
           data-motion-cta
         >
-          <span class="cta-main">Écouter maintenant · Listen Now · <span dir="rtl">استمع الآن</span></span>
+          <span>Écouter maintenant · Listen Now · <span dir="rtl">استمع الآن</span></span>
           <span class="cta-arrow" aria-hidden="true">↗</span>
         </a>
       </footer>

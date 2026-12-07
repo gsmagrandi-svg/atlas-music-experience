@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ATLAS MUSIC EXPERIENCE — 4 Prototypes Motion</title>
+  <link rel="stylesheet" href="../assets/fonts/instrument-sans.css">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100svh;
+      background: radial-gradient(circle at 50% 10%, #f6eedb 0%, #ede3cf 60%, #dac8a5 100%);
+      color: #1c1b1f;
+      font-family: 'Instrument Sans Variable', system-ui, sans-serif;
+      padding: 28px 16px;
+    }
+    .wrap { max-width: 920px; margin: 0 auto; }
+    .head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 22px; }
+    .head h1 { margin: 0; font-size: clamp(22px, 4vw, 30px); }
+    .back {
+      text-decoration: none;
+      background: #1c1b1f;
+      color: #f6eedb;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 13px;
+    }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+    .card {
+      background: #f6eedb;
+      border: 2.5px solid #1c1b1f;
+      border-radius: 22px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 14px 28px rgba(34, 26, 16, 0.14);
+    }
+    .badge {
+      display: inline-block;
+      width: fit-content;
+      background: #df5d23;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.08em;
+    }
+    .card h2 { margin: 0; font-size: 18px; }
+    .card p { margin: 0; font-size: 13px; color: #5b5247; line-height: 1.45; }
+    .open {
+      display: inline-flex;
+      justify-content: space-between;
+      align-items: center;
+      text-decoration: none;
+      background: #1c1b1f;
+      color: #f6eedb;
+      padding: 11px 14px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 13px;
+    }
+    .open:hover { background: #df5d23; color: #fff; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="head">
+      <div>
+        <h1>ATLAS MUSIC EXPERIENCE — 4 Prototypes Motion</h1>
+        <p style="margin:4px 0 0;color:#696054;font-size:14px;">Formats FB &amp; IG (9:16 / 4:5 / Écran) · Mix MP3 local · « Wear Headphones » EN → AR RTL → FR · Bouton Workers</p>
+      </div>
+      <a class="back" href="../index.html">← Retour au Lecteur</a>
+    </header>
+
+    <section class="grid">
+      <article class="card">
+        <span class="badge">PROTOTYPE A</span>
+        <h2>Kinetic Cassette &amp; Polaroid Flip</h2>
+        <p>Cassette animée + pochettes éjectées en cartes Polaroid inclinées avec titres manuscrits, puis casque trilingue.</p>
+        <a class="open" href="proto-a-cassette-polaroid.html">Tester Prototype A <span>→</span></a>
+      </article>
+
+      <article class="card">
+        <span class="badge">PROTOTYPE B</span>
+        <h2>Macro Needle Drop &amp; Studio Spectrum</h2>
+        <p>Bras de vinyle qui se pose et suit la progression, pochette centrale + spectre LED 12 bandes.</p>
+        <a class="open" href="proto-b-needle-spectrum.html">Tester Prototype B <span>→</span></a>
+      </article>
+
+      <article class="card">
+        <span class="badge">PROTOTYPE C</span>
+        <h2>Equalizer Pulse &amp; Cover Wall</h2>
+        <p>Mur de pochettes en perspective, barres d'égaliseur orange en arrière-plan et zoom dynamique.</p>
+        <a class="open" href="proto-c-equalizer-wall.html">Tester Prototype C <span>→</span></a>
+      </article>
+
+      <article class="card">
+        <span class="badge">PROTOTYPE D</span>
+        <h2>Minimalist Story Cards</h2>
+        <p>Cartes crème épurées façon carrousel Instagram avec mini-vinyle tournant, puis bascule carte noire.</p>
+        <a class="open" href="proto-d-story-cards.html">Tester Prototype D <span>→</span></a>
+      </article>
+    </section>
+  </main>
+</body>
+</html>
